@@ -198,4 +198,4 @@ Pumpkin->MaxStackSize = 5;
 UQMItemRegistry::Get()->RegisterRuntimeItem(Pumpkin);
 ```
 
-In a multiplayer game, every machine has to register the item with the same **Item Id** before it is used. Registering an item again with the same id replaces the previous one.
+In a multiplayer game, every machine has to register the item with the same **Item Id** before it is used. Do this when the game starts, for example in the *Init* function of your game instance. *BeginPlay* is too late on a client, because the server may send the item together with the character. Registering an item again with the same id replaces the previous one.

@@ -8,6 +8,7 @@
 #include "Items/QMItemDefinition.h"
 #include "Net/UnrealNetwork.h"
 #include "QMSettings.h"
+#include "QMVersion.h"
 
 #define LOCTEXT_NAMESPACE "Quartermaster"
 
@@ -25,7 +26,11 @@ AQMTradeSession::AQMTradeSession()
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.TickInterval = 0.25f;
 	bReplicates = true;
+#if QM_UE_AT_LEAST(5, 5)
+	SetNetUpdateFrequency(20.f);
+#else
 	NetUpdateFrequency = 20.f;
+#endif
 	SetHidden(true);
 	Sides.SetNum(2);
 }

@@ -100,7 +100,7 @@ protected:
 
 	// Helpers for building content in code
 	template <typename WidgetType>
-	WidgetType* Make(TSubclassOf<UWidget> WidgetClass = WidgetType::StaticClass())
+	WidgetType* Make(TSubclassOf<WidgetType> WidgetClass = WidgetType::StaticClass())
 	{
 		return WidgetTree->ConstructWidget<WidgetType>(WidgetClass);
 	}

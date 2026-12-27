@@ -216,6 +216,9 @@ public:
 	static FSlateBrush MakeRoundedBrush(const FLinearColor& Color, float Radius, const FLinearColor& Outline = FLinearColor::Transparent, float OutlineWidth = 0.f);
 	static FSlateBrush MakeImageBrush(UTexture2D* Texture, const FVector2D& Size, const FLinearColor& Tint = FLinearColor::White);
 
+	/** The size of a texture. While the editor still prepares the texture, the engine reports the size of a placeholder. This does not. */
+	static FVector2D GetTextureSize(const UTexture2D& Texture);
+
 	/** Mixes a color with white or black. Positive amounts make it lighter. */
 	static FLinearColor Lighten(const FLinearColor& Color, float Amount);
 };

@@ -1,12 +1,14 @@
 // Copyright 2026 ArtoLabs. All Rights Reserved.
 
 #include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
 #include "QMAbilityEffects.h"
 #include "QMAbilityFragment.h"
 #include "QMAbilityLinkComponent.h"
 #include "QMAbilityStatics.h"
 #include "QMTestAbilities.h"
 #include "QMTestWorld.h"
+#include "QMVersion.h"
 
 void UQMTestAbility::ActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo, const FGameplayEventData* TriggerEventData)
 {
@@ -53,7 +55,9 @@ namespace
 			SetModifier(UQMTestStrengthEffect::StaticClass(), EGameplayEffectDurationType::Infinite, { { UQMTestAttributes::GetStrengthAttribute(), EGameplayModOp::Additive, Attack } });
 			SetModifier(UQMTestHealingEffect::StaticClass(), EGameplayEffectDurationType::Instant, { { UQMTestAttributes::GetHealthAttribute(), EGameplayModOp::Additive, UQMAbilityLinkComponent::GetMagnitudeTag(QMTags::Stat_Health) } });
 
+			// The ability system only activates abilities of players that the engine calls local. In a game, attaching the player does this.
 			Inventory = World.SpawnPlayer();
+			Inventory->GetPlayerController()->SetAsLocalPlayerController();
 			AActor* Character = Inventory->GetOwner();
 			AbilitySystem = NewObject<UAbilitySystemComponent>(Character);
 			AbilitySystem->RegisterComponent();
@@ -118,7 +122,11 @@ QM_TEST(FQMAbilityEquipmentTest, "Abilities.Equipment")
 	TestEqual(TEXT("The effect of the sword receives its stats"), Player.Get(UQMTestAttributes::GetStrengthAttribute()), 25.f);
 	TestTrue(TEXT("The tags are on the ability system"), Player.AbilitySystem->HasMatchingGameplayTag(QMTags::Category_Weapon));
 	TestEqual(TEXT("One ability"), Player.AbilitySystem->GetActivatableAbilities().Num(), 1);
+#if QM_UE_AT_LEAST(5, 5)
+	TestTrue(TEXT("The input tag was added"), Player.AbilitySystem->GetActivatableAbilities().Num() > 0 && Player.AbilitySystem->GetActivatableAbilities()[0].GetDynamicSpecSourceTags().HasTagExact(InputTag));
+#else
 	TestTrue(TEXT("The input tag was added"), Player.AbilitySystem->GetActivatableAbilities().Num() > 0 && Player.AbilitySystem->GetActivatableAbilities()[0].DynamicAbilityTags.HasTagExact(InputTag));
+#endif
 
 	UQMTestAbility::ActivationCount = 0;
 	UQMTestAbility::LastItem.Invalidate();

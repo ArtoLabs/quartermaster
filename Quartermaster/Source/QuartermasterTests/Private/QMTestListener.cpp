@@ -5,6 +5,7 @@
 #include "Algo/Count.h"
 #include "Components/InputComponent.h"
 #include "GameFramework/PlayerInput.h"
+#include "QMVersion.h"
 
 UQMTestListener* UQMTestListener::Create(UQMInventoryComponent& Inventory)
 {
@@ -37,7 +38,11 @@ void UQMTestListener::Reset()
 
 void AQMTestController::SendKey(const FKey& Key, EInputEvent Event)
 {
+#if QM_UE_AT_LEAST(5, 6)
+	InputKey(FInputKeyEventArgs(nullptr, INPUTDEVICEID_NONE, Key, Event, Event == IE_Pressed ? 1.f : 0.f, false, 0));
+#else
 	InputKey(FInputKeyParams(Key, Event, Event == IE_Pressed ? 1.0 : 0.0));
+#endif
 	ProcessPlayerInput(0.02f, false);
 }
 

@@ -20,7 +20,7 @@ YourProject/
             Quartermaster.uplugin
 ```
 
-If the plugin contains only source code, the editor offers to build the missing modules when it starts again. Choose Yes. This needs a C++ compiler, for example Visual Studio 2022 on Windows or Xcode on a Mac. The compiler is also needed to package your game, as with every plugin that contains code.
+If the plugin contains only source code, the editor offers to build the missing modules when it starts again. Choose Yes. This needs a C++ compiler, for example Visual Studio 2022 on Windows or Xcode on a Mac. The [Beginner's Guide](00_Beginners_Guide.md#step-2-install-a-compiler) lists which version of it fits your version of Unreal. The compiler is also needed to package your game, as with every plugin that contains code.
 
 That is all. There are no input actions, game modes or widgets to set up.
 

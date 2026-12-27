@@ -11,6 +11,7 @@
 #include "QMTags.h"
 #include "QMUISettings.h"
 #include "QMUITheme.h"
+#include "TextureCompiler.h"
 #include "TextureResource.h"
 
 namespace
@@ -68,6 +69,11 @@ void UQMItemThumbnailRenderer::Draw(UObject* Object, int32 X, int32 Y, uint32 Wi
 		}
 		Tint = bPlain ? FLinearColor(0.6f, 0.6f, 0.6f) : Item->GetRarityColor();
 		Room = 0.6;
+	}
+	if (Icon && Icon->IsCompiling())
+	{
+		// Thumbnails are kept, so they must not show the placeholder that the engine uses until the texture is ready.
+		FTextureCompilingManager::Get().FinishCompilation({ Icon });
 	}
 	if (Icon && Icon->GetResource())
 	{

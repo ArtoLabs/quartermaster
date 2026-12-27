@@ -1,6 +1,6 @@
 # Quartermaster
 
-A complete inventory framework for Unreal Engine 5.3. Drop one component on any actor and it can hold items. Mark any asset with one click and it can be picked up. The user interface, the icons, the sounds and the network code are already there.
+A complete inventory framework for Unreal Engine 5.3 and 5.8. Drop one component on any actor and it can hold items. Mark any asset with one click and it can be picked up. The user interface, the icons, the sounds and the network code are already there.
 
 ![The inventory screen](Docs/Images/Inventory.jpg)
 
@@ -40,10 +40,17 @@ No input actions, no game mode, no widget Blueprints and no C++ are needed for t
 
 ## Requirements
 
-- Unreal Engine 5.3
+- Unreal Engine 5.3 or 5.8. The same folder works for both. Versions in between have not been tested
 - Windows, macOS or Linux
 - Two plugins that are part of the engine and are enabled automatically: Enhanced Input and Gameplay Abilities
 - A C++ compiler if you received the plugin as source code, and for packaging your game, as with every plugin that contains code
+
+### Using both versions of Unreal
+
+There is only one Quartermaster for all supported versions. The few places where the versions differ are marked in the source code with `QM_UE_AT_LEAST`.
+
+- Copy the folder without `Binaries` and `Intermediate` if you take it from a project of the other version. The editor then builds the modules that it needs.
+- The assets of the plugin are saved in the format of 5.3, which every newer version can read. Do not save them again in a newer version, because 5.3 could no longer open them. This concerns only the folder `Content` of the plugin, not your own project.
 
 ## Documentation
 

@@ -55,7 +55,7 @@ const FSlateBrush* UQMIconCache::FindBrush(const TSoftObjectPtr<UTexture2D>& Tex
 	}
 	if (UTexture2D* Loaded = bWait ? Texture.LoadSynchronous() : Texture.Get())
 	{
-		return &Brushes.Add(Path, UQMUITheme::MakeImageBrush(Loaded, FVector2D(Loaded->GetSizeX(), Loaded->GetSizeY())));
+		return &Brushes.Add(Path, UQMUITheme::MakeImageBrush(Loaded, UQMUITheme::GetTextureSize(*Loaded)));
 	}
 	if (!Requested.Contains(Path))
 	{

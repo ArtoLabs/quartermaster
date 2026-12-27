@@ -61,6 +61,10 @@ Open its definition and click **Render Icon**. For actors that create their mesh
 
 All items that are marked in your project are packaged automatically. The samples of the plugin are only guaranteed to be there if your project uses them somewhere. To package a sample item that is only given by its id, copy it into your project.
 
+## A level is missing in the packaged game
+
+Unreal only includes levels that it knows about. Add yours to **List of maps to include in a packaged build** in *Project Settings > Packaging*. In Unreal Engine 5.8, a new project packages only its default level until you do that.
+
 ## The packaged game contains samples that I do not use
 
 If your project does not say which levels belong to the game, Unreal packages everything it can find, including the contents of plugins in the folder of the project. Add your levels to **List of maps to include in a packaged build** in *Project Settings > Project > Packaging*, below *Advanced*. Then only what these levels use is packaged.

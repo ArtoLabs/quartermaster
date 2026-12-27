@@ -1363,7 +1363,7 @@ The registry reads the asset registry, so it knows all marks without loading any
 | **Find Item By Id** (Item Id) | Finds an item by its save id. |
 | **Is Registered** (Definition) | True if the definition is known and its mark is switched on. |
 | **Get All Items** | Loads and returns every item in the project. |
-| **Register Runtime Item** (Definition) | Registers an item that was created at runtime and is not saved as an asset. The registry keeps it alive. Replaces an item that was registered earlier with the same Item Id. In multiplayer games, all machines have to register the item with the same Item Id before it is used. |
+| **Register Runtime Item** (Definition) | Registers an item that was created at runtime and is not saved as an asset. The registry keeps it alive. Replaces an item that was registered earlier with the same Item Id. In multiplayer games, all machines have to register the item with the same Item Id before it is used, best when the game instance is created. BeginPlay is too late on clients. |
 | **Unregister Runtime Item** (Definition) | Forgets an item that was created at runtime. |
 
 ### QMWorldSubsystem

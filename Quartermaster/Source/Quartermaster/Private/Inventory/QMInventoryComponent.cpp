@@ -1588,14 +1588,16 @@ APlayerController* UQMInventoryComponent::GetPlayerController() const
 
 bool UQMInventoryComponent::IsLocallyControlled() const
 {
+	// Since UE 5.8, the engine does not call a controller local before its player has been attached, which happens after BeginPlay.
+	// Without a network there is nobody else it could belong to. Messages to the "client" would arrive right here.
 	const APlayerController* Controller = GetPlayerController();
-	return Controller && Controller->IsLocalController();
+	return Controller && (Controller->IsLocalController() || Controller->GetNetMode() == NM_Standalone);
 }
 
 FString UQMInventoryComponent::GetPlayerIdentity() const
 {
 	const APlayerController* Controller = GetPlayerController();
-	if (Controller && Controller->IsLocalController())
+	if (IsLocallyControlled())
 	{
 		// The same name whether the game runs in single player or hosts a session.
 		const ULocalPlayer* LocalPlayer = Controller->GetLocalPlayer();

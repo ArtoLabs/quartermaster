@@ -94,7 +94,7 @@ FSlateBrush UQMUITheme::MakePanelBrush() const
 	{
 		return MakeRoundedBrush(Panel, PanelRadius, PanelOutline, 1.f);
 	}
-	FSlateBrush Brush = MakeImageBrush(PanelTexture, FVector2D(PanelTexture->GetSizeX(), PanelTexture->GetSizeY()), Panel);
+	FSlateBrush Brush = MakeImageBrush(PanelTexture, GetTextureSize(*PanelTexture), Panel);
 	Brush.DrawAs = ESlateBrushDrawType::Box;
 	Brush.Margin = PanelTextureMargin;
 	return Brush;
@@ -138,6 +138,17 @@ FSlateBrush UQMUITheme::MakeImageBrush(UTexture2D* Texture, const FVector2D& Siz
 	Brush.SetImageSize(Size);
 	Brush.TintColor = Tint;
 	return Brush;
+}
+
+FVector2D UQMUITheme::GetTextureSize(const UTexture2D& Texture)
+{
+#if WITH_EDITOR
+	if (Texture.IsCompiling())
+	{
+		return FVector2D(Texture.GetImportedSize());
+	}
+#endif
+	return FVector2D(Texture.GetSizeX(), Texture.GetSizeY());
 }
 
 FLinearColor UQMUITheme::Lighten(const FLinearColor& Color, float Amount)

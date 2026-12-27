@@ -16,6 +16,7 @@
 #include "Loot/QMLootTable.h"
 #include "Net/UnrealNetwork.h"
 #include "QMSettings.h"
+#include "QMVersion.h"
 #include "Sound/SoundBase.h"
 #include "TimerManager.h"
 #include "World/QMWorldSubsystem.h"
@@ -70,8 +71,13 @@ AQMWorldItem::AQMWorldItem()
 	Inventory->bSaveContents = false;
 
 	bReplicates = true;
+#if QM_UE_AT_LEAST(5, 5)
+	SetNetUpdateFrequency(10.f);
+	SetMinNetUpdateFrequency(1.f);
+#else
 	NetUpdateFrequency = 10.f;
 	MinNetUpdateFrequency = 1.f;
+#endif
 
 	// Items that just lie there cost the server nothing. Every change of the contents wakes the actor up for a moment.
 	NetDormancy = DORM_DormantAll;

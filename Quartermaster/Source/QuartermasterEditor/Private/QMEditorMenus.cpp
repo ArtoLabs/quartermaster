@@ -24,6 +24,7 @@
 #include "Misc/ScopedSlowTask.h"
 #include "QMEditorLibrary.h"
 #include "QMEditorStyle.h"
+#include "QMVersion.h"
 #include "Subsystems/AssetEditorSubsystem.h"
 #include "ToolMenus.h"
 #include "Widgets/Images/SImage.h"
@@ -36,6 +37,15 @@
 namespace
 {
 	const FName PlacementCategory(TEXT("Quartermaster"));
+
+	FSimpleMulticastDelegate& PostEngineInit()
+	{
+#if QM_UE_AT_LEAST(5, 8)
+		return FCoreDelegates::GetOnPostEngineInit();
+#else
+		return FCoreDelegates::OnPostEngineInit;
+#endif
+	}
 
 	void OpenAssets(const TArray<UObject*>& Assets)
 	{
@@ -402,13 +412,13 @@ void FQMEditorMenus::Register()
 	}
 	else
 	{
-		EngineHandle = FCoreDelegates::OnPostEngineInit.AddStatic(&FQMEditorMenus::AddPlaceableObjects);
+		EngineHandle = PostEngineInit().AddStatic(&FQMEditorMenus::AddPlaceableObjects);
 	}
 }
 
 void FQMEditorMenus::Unregister()
 {
-	FCoreDelegates::OnPostEngineInit.Remove(EngineHandle);
+	PostEngineInit().Remove(EngineHandle);
 	UToolMenus::UnRegisterStartupCallback(StartupHandle);
 	UToolMenus::UnregisterOwner(this);
 	if (FContentBrowserModule* ContentBrowser = FModuleManager::GetModulePtr<FContentBrowserModule>(TEXT("ContentBrowser")))

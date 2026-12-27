@@ -19,6 +19,7 @@
 #include "Interfaces/IPluginManager.h"
 #include "Items/QMItemDefinition.h"
 #include "Misc/PackageName.h"
+#include "QMVersion.h"
 #include "QuartermasterModule.h"
 #include "UObject/Package.h"
 
@@ -460,16 +461,22 @@ void UQMItemRegistry::RegisterRuntimeItem(UQMItemDefinition* Definition)
 		Definition->ItemId = Definition->GetItemId();
 		UPackage* Package = GetTransientPackage();
 		const FString Name = TEXT("QMRuntimeItem_") + SlugStringForValidName(Definition->ItemId.ToString(), TEXT("_"));
+#if QM_UE_AT_LEAST(5, 8)
+		// Renaming no longer resets the loaders.
+		constexpr ERenameFlags RenameFlags = REN_DontCreateRedirectors | REN_NonTransactional;
+#else
+		constexpr ERenameFlags RenameFlags = REN_DontCreateRedirectors | REN_NonTransactional | REN_ForceNoResetLoaders;
+#endif
 		UObject* Existing = StaticFindObjectFast(UObject::StaticClass(), Package, *Name);
 		if (Existing && Existing != Definition)
 		{
 			UnregisterRuntimeItem(Cast<UQMItemDefinition>(Existing));
-			Existing->Rename(nullptr, Package, REN_DontCreateRedirectors | REN_NonTransactional | REN_ForceNoResetLoaders);
+			Existing->Rename(nullptr, Package, RenameFlags);
 		}
 		if (Existing != Definition)
 		{
 			UnregisterRuntimeItem(Definition);
-			Definition->Rename(*Name, Package, REN_DontCreateRedirectors | REN_NonTransactional | REN_ForceNoResetLoaders);
+			Definition->Rename(*Name, Package, RenameFlags);
 		}
 		Definition->bRegisteredAtRuntime = true;
 	}

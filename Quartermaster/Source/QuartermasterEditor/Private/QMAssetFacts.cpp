@@ -167,7 +167,7 @@ FQMAssetFacts::FQMAssetFacts(UObject& Asset)
 		// Collision is often a simple hull around everything. The air between the legs of a chair weighs nothing.
 		const UStaticMesh* StaticMesh = Cast<UStaticMesh>(Candidate);
 		const double Enclosed = StaticMesh && bHasShapes ? GetEnclosedVolume(*StaticMesh) : 0.0;
-		const double Hull = Enclosed > 0.0 ? static_cast<double>(Body->GetVolume(FVector::OneVector)) : 0.0;
+		const double Hull = Enclosed > 0.0 ? static_cast<double>(Body->GetScaledVolume(FVector::OneVector)) : 0.0;
 		if (Hull > Enclosed && Enclosed > Hull * 0.01)
 		{
 			Mass *= static_cast<float>(FMath::Pow(Enclosed / Hull, 0.75));

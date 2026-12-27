@@ -23,6 +23,7 @@ public class Quartermaster : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[]
 		{
 			"AssetRegistry",
+			"CoreOnline",
 			"Json",
 			"JsonUtilities",
 			"PhysicsCore",

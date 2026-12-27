@@ -14,6 +14,7 @@
 #include "QMAbilityFragment.h"
 #include "QMAbilitySettings.h"
 #include "QMSettings.h"
+#include "QMVersion.h"
 
 namespace
 {
@@ -25,6 +26,28 @@ namespace
 	int32 GetItemLevel(const FQMItemInstance& Item)
 	{
 		return FMath::Max(1, Item.State.Level);
+	}
+
+	/** Adds tags on the server and on all clients. */
+	void AddTags(UAbilitySystemComponent& Target, const FGameplayTagContainer& Tags)
+	{
+#if QM_UE_AT_LEAST(5, 7)
+		Target.AddLooseGameplayTags(Tags, 1, EGameplayTagReplicationState::TagAndCountToAll);
+#else
+		Target.AddLooseGameplayTags(Tags);
+		Target.AddReplicatedLooseGameplayTags(Tags);
+#endif
+	}
+
+	/** Takes back what AddTags has added. */
+	void RemoveTags(UAbilitySystemComponent& Target, const FGameplayTagContainer& Tags)
+	{
+#if QM_UE_AT_LEAST(5, 7)
+		Target.RemoveLooseGameplayTags(Tags, 1, EGameplayTagReplicationState::TagAndCountToAll);
+#else
+		Target.RemoveLooseGameplayTags(Tags);
+		Target.RemoveReplicatedLooseGameplayTags(Tags);
+#endif
 	}
 }
 
@@ -170,7 +193,11 @@ void UQMAbilityLinkComponent::GrantItem(const FQMItemInstance& Item)
 			FGameplayAbilitySpec Spec(Granted.Ability, Granted.Level > 0 ? Granted.Level : Grant.Level, INDEX_NONE, Item.Definition);
 			if (Granted.InputTag.IsValid())
 			{
+#if QM_UE_AT_LEAST(5, 5)
+				Spec.GetDynamicSpecSourceTags().AddTag(Granted.InputTag);
+#else
 				Spec.DynamicAbilityTags.AddTag(Granted.InputTag);
+#endif
 			}
 			Grant.Abilities.Add(Target.GiveAbility(Spec));
 		}
@@ -225,8 +252,7 @@ void UQMAbilityLinkComponent::RevokeAll()
 		{
 			Target->RemoveActiveGameplayEffect(StatsEffect);
 		}
-		Target->RemoveLooseGameplayTags(GrantedTags);
-		Target->RemoveReplicatedLooseGameplayTags(GrantedTags);
+		RemoveTags(*Target, GrantedTags);
 	}
 	StatsEffect.Invalidate();
 	StatMagnitudes.Reset();
@@ -244,13 +270,11 @@ void UQMAbilityLinkComponent::RefreshTags()
 	GrantedTags = Current;
 	if (Removed.Num() > 0)
 	{
-		AbilitySystem->RemoveLooseGameplayTags(Removed);
-		AbilitySystem->RemoveReplicatedLooseGameplayTags(Removed);
+		RemoveTags(*AbilitySystem, Removed);
 	}
 	if (Added.Num() > 0)
 	{
-		AbilitySystem->AddLooseGameplayTags(Added);
-		AbilitySystem->AddReplicatedLooseGameplayTags(Added);
+		AddTags(*AbilitySystem, Added);
 	}
 }
 
