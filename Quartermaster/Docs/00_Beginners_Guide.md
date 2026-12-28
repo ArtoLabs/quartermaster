@@ -28,15 +28,15 @@ Do the lessons in order. Most of them use something from an earlier one. You can
 
 On a Mac, press `Cmd` wherever this guide says `Ctrl`. The pictures were taken on Linux. The editor looks the same on Windows and on a Mac.
 
-### Unreal Engine 5.3 or 5.8?
+### Unreal Engine 5.3, 5.7 or 5.8?
 
-Quartermaster works with both. If you are not sure which one to install, take **5.8**. It is the newer one.
+Quartermaster works with all three. If you are not sure which one to install, take **5.8**. It is the newest one.
 
-The pictures show version 5.3. In 5.8, some things look a little different. Where a step differs, a box that starts with **Unreal Engine 5.8** says so.
+The pictures show version 5.3. In 5.7 and 5.8, some things look a little different. Where a step differs, a box that starts with **Unreal Engine 5.7 and 5.8** says so.
 
-One difference concerns several lessons: the *Starter Content* with its chair and its rock no longer exists in 5.8. Use models from the template instead. Wherever this guide speaks of the things on the left, take the ones on the right:
+One difference concerns several lessons: the *Starter Content* with its chair and its rock no longer exists in 5.7 and 5.8. Use models from the template instead. Wherever this guide speaks of the things on the left, take the ones on the right:
 
-| Unreal Engine 5.3 | Unreal Engine 5.8 |
+| Unreal Engine 5.3 | Unreal Engine 5.7 and 5.8 |
 | --- | --- |
 | The folder *Content > StarterContent > Props* | *Content > LevelPrototyping > Meshes* |
 | The chair **SM_Chair**, which becomes **Item_Chair** and *Chair* | The cube **SM_ChamferCube**, which becomes **Item_ChamferCube** and *Chamfer Cube* |
@@ -44,7 +44,7 @@ One difference concerns several lessons: the *Starter Content* with its chair an
 | The rock **SM_Rock** | **SM_Cylinder** |
 | The level **ThirdPersonMap** | **Lvl_ThirdPerson** |
 
-Unreal Engine 5.8 also needs a stronger graphics card. If the editor closes by itself soon after it has opened, see [Problems and solutions](#problems-and-solutions).
+Unreal Engine 5.7 and 5.8 also need a stronger graphics card. If the editor closes by itself soon after it has opened, see [Problems and solutions](#problems-and-solutions).
 
 ### Eight words you will meet
 
@@ -70,7 +70,7 @@ Skip this step if you have it already.
 1. Install the **Epic Games Launcher** from [unrealengine.com](https://www.unrealengine.com/download) and sign in. An account is free.
 2. Click **Unreal Engine** on the left, then **Library** at the top.
 3. Click the yellow **+** next to *Engine Versions*. A new tile appears.
-4. Click the version number on the tile and choose a version that starts with **5.8** or **5.3**.
+4. Click the version number on the tile and choose a version that starts with **5.8**, **5.7** or **5.3**.
 5. Click **Install**. If you are asked for options, leave **Templates and Feature Packs** ticked, and **Starter Content** if it is there. This guide uses both.
 
 The download is large. Let it run.
@@ -81,9 +81,9 @@ A compiler translates source code into a program. You will never have to look at
 
 ### Windows
 
-> **Unreal Engine 5.8:** In number 5, type `14.44` instead of `14.36`. In number 6, tick **MSVC v143 - VS 2022 C++ x64/x86 build tools (v14.44-17.14)**. The rest is the same.
+> **Unreal Engine 5.7 and 5.8:** In number 5, type `14.44` instead of `14.36`. In number 6, tick **MSVC v143 - VS 2022 C++ x64/x86 build tools (v14.44-17.14)**. The rest is the same.
 
-1. Download **Visual Studio 2022 Community**. It is free for individuals. This is the direct link from Microsoft: [vs_community.exe](https://aka.ms/vs/17/release/vs_community.exe). It is suitable for both versions of Unreal. A newer Visual Studio is not suitable for Unreal Engine 5.3.
+1. Download **Visual Studio 2022 Community**. It is free for individuals. This is the direct link from Microsoft: [vs_community.exe](https://aka.ms/vs/17/release/vs_community.exe). It is suitable for all three versions of Unreal. A newer Visual Studio is not suitable for Unreal Engine 5.3.
 2. Start the file. After a short time you see a window with large tiles.
 3. Tick the tile **Game development with C++**.
 4. Click **Individual components** at the top.
@@ -95,7 +95,7 @@ You do not have to open Visual Studio.
 
 ### Mac
 
-1. Install **Xcode**. For Unreal Engine 5.3, take version 14. It needs at least 14.1. Much newer versions can cause errors. **Unreal Engine 5.8** needs at least Xcode 15.2, and Epic recommends 26.1.1. Older versions are available on the [download page for Apple developers](https://developer.apple.com/download/all/).
+1. Install **Xcode**. For Unreal Engine 5.3, take version 14. It needs at least 14.1. Much newer versions can cause errors. **Unreal Engine 5.7 and 5.8** need at least Xcode 15.2. For 5.8, Epic recommends 26.1.1. Older versions are available on the [download page for Apple developers](https://developer.apple.com/download/all/).
 2. Open Xcode once and accept its license.
 
 ### Linux
@@ -118,7 +118,7 @@ There is nothing to do. The engine brings its own compiler.
 | 5 | Type `MyProject` as the name. A name must not contain spaces |
 | 6 | Click **Create** |
 
-> **Unreal Engine 5.8:** The box of number 4 does not exist. There is a list named **Variant** instead. Leave it at **None**.
+> **Unreal Engine 5.7 and 5.8:** The box of number 4 does not exist. There is a list named **Variant** instead. Leave it at **None**.
 
 Remember the folder next to *Project Location*. You will need it in step 6.
 
@@ -165,7 +165,7 @@ In a new project, the Content Browser hides at the bottom and disappears wheneve
 Two more things make this guide easier to follow:
 
 - Your panel *Details* may be narrow, so that texts are cut off. Move the mouse to the edge between the viewport and *Details* until the pointer turns into a double arrow, then drag the edge to the left.
-- If the pictures in the Content Browser are too small for you, click **Settings** at the top right of the Content Browser, then *Thumbnail Size > Large*. In Unreal Engine 5.8, *Settings* is only a gear symbol, without the word.
+- If the pictures in the Content Browser are too small for you, click **Settings** at the top right of the Content Browser, then *Thumbnail Size > Large*. In Unreal Engine 5.7 and 5.8, *Settings* is only a gear symbol, without the word.
 
 ## Step 6: Install Quartermaster
 
@@ -217,7 +217,7 @@ Quartermaster contains 47 finished items, such as potions and swords. The editor
 
 ![Showing the content of plugins](Images/Guide/Setup_PluginContent.jpg)
 
-> **Unreal Engine 5.8:** *Settings* is the gear symbol at the top right of the Content Browser. The entry is called **Plugin Content** and is usually ticked already. Then there is nothing to do.
+> **Unreal Engine 5.7 and 5.8:** *Settings* is the gear symbol at the top right of the Content Browser. The entry is called **Plugin Content**. In 5.8 it is usually ticked already. In 5.7 it is not, so tick it.
 
 ## Step 8: How to save
 
@@ -267,7 +267,7 @@ On the right is the backpack with 24 slots. In the middle is your character, sur
 
 Quartermaster ignores everything that you have not marked. One click marks an asset.
 
-> **Unreal Engine 5.8:** Open the folder *Content > LevelPrototyping > Meshes* and use **SM_ChamferCube**, the white cube at the very front. Its name may be cut off. Do not take **SM_Cube** next to it: walls and floors of the level are made of it, and you could pick them up.
+> **Unreal Engine 5.7 and 5.8:** Open the folder *Content > LevelPrototyping > Meshes* and use **SM_ChamferCube**, the white cube at the very front. Its name may be cut off. Do not take **SM_Cube** next to it: walls and floors of the level are made of it, and you could pick them up.
 
 1. In the Content Browser, open the folder *Content > StarterContent > Props*.
 2. Right-click **SM_Chair**.
@@ -347,7 +347,7 @@ A window opens. It looks like a lot, but you only need a few lines:
 2. A new panel opens on the left. Click the symbol with the backpack (1). If you hold the mouse over it, it says *Quartermaster*.
 3. Drag **Chest** (2) into the viewport and let go on the floor.
 
-> **Unreal Engine 5.8:** If you do not see the backpack, click **More** at the bottom of the panel and choose **Quartermaster**.
+> **Unreal Engine 5.7 and 5.8:** If you do not see the backpack, click **More** at the bottom of the panel and choose **Quartermaster**.
 
 ![The objects of Quartermaster](Images/Guide/L04_Place.jpg)
 
@@ -548,7 +548,7 @@ Two messages appear. The first one (1) confirms that it worked. The second one (
 
 5. Click **Add collision** in the message (3). Quartermaster repairs it for you.
 
-> **Unreal Engine 5.8:** The cylinder has collision already. The second message does not appear, and you can skip number 5.
+> **Unreal Engine 5.7 and 5.8:** The cylinder has collision already. The second message does not appear, and you can skip number 5.
 
 ![The rock needs collision](Images/Guide/L09_NoCollision.jpg)
 
@@ -753,7 +753,7 @@ How to make your own theme is described in [User Interface](07_User_Interface.md
 1. Press `Ctrl + Shift + S` to save everything.
 2. Click **Platforms** at the top and choose *Windows > Package Project*. On a Mac it is *Mac*, on Linux it is *Linux*.
 
-> **Unreal Engine 5.8:** Choose *Platforms > Package Project*. Click your system under *Package For* if it has no dot in front of it. Then open the menu again and click *Package Project* at the top of it.
+> **Unreal Engine 5.7 and 5.8:** Choose *Platforms > Package Project*. Click your system under *Package For* if it has no dot in front of it. Then open the menu again and click *Package Project* at the top of it.
 
 3. Choose an empty folder outside of your project and confirm.
 4. A small message at the bottom right shows that Unreal is working. The first time takes long. You can continue to work, or do something else.
@@ -779,7 +779,7 @@ You do not have to walk to a chest each time you want to try something. While th
 | `QM.Money 500` | Gives you 5 gold |
 | `QM.Clear` | Empties your inventory |
 
-Your own items work as well, for example `QM.Give Chair`, or `QM.Give ChamferCube` in Unreal Engine 5.8.
+Your own items work as well, for example `QM.Give Chair`, or `QM.Give ChamferCube` in Unreal Engine 5.7 and 5.8.
 
 If the key does nothing on your keyboard, choose another one in *Project Settings > Engine > Input*, at the very bottom, under **Console Keys**.
 
@@ -810,11 +810,11 @@ All other possibilities, such as weapons, bags and food that goes bad, are descr
 | Problem | Solution |
 | --- | --- |
 | *Could not be compiled. Try rebuilding from source manually* when the project opens | The compiler is missing or has the wrong version. On Windows, start the *Visual Studio Installer*, click **Modify** next to *Visual Studio 2022* and check both entries of [step 2](#step-2-install-a-compiler). Then open the project again |
-| Unreal Engine 5.8 closes by itself or says *Out of video memory* | The graphics card has too little memory for the lighting of a new project. This can happen with 4 GB. See [below](#too-little-graphics-memory) |
+| Unreal Engine 5.7 or 5.8 closes by itself or says *Out of video memory* | The graphics card has too little memory for the lighting of a new project. This can happen with 4 GB. See [below](#too-little-graphics-memory) |
 | *Quartermaster* does not appear in *Edit > Plugins* | The folder is in the wrong place. Compare it with the picture of the folders in [step 6](#step-6-install-quartermaster) |
 | The section *Quartermaster* is missing when I right-click | The plugin is not enabled, or the editor was not restarted afterwards |
-| I cannot find the samples, or the list of items is almost empty | **Show Plugin Content** is not ticked (in 5.8 it is called **Plugin Content**), see [step 7](#step-7-show-the-sample-items). Also check whether an old text is still in the search field |
-| There is no folder *StarterContent* | Unreal Engine 5.8 does not have it, see [Unreal Engine 5.3 or 5.8?](#unreal-engine-53-or-58) In 5.3, look in the Content Browser: choose *Add > Add Feature or Content Pack*, then the tab *Content*, **Starter Content** and **Add to Project** |
+| I cannot find the samples, or the list of items is almost empty | **Show Plugin Content** is not ticked (in 5.7 and 5.8 it is called **Plugin Content**), see [step 7](#step-7-show-the-sample-items). Also check whether an old text is still in the search field |
+| There is no folder *StarterContent* | Unreal Engine 5.7 and 5.8 do not have it, see [Unreal Engine 5.3, 5.7 or 5.8?](#unreal-engine-53-57-or-58) In 5.3, look in the Content Browser: choose *Add > Add Feature or Content Pack*, then the tab *Content*, **Starter Content** and **Add to Project** |
 | The keys do nothing in the game | Click into the picture of the game first |
 | I cannot get out of the game with the mouse | Press `Shift + F1`. Now you can use the editor while the game is running |
 | There is no sign in front of my item | Is the asset marked? Does it have collision? The message with **Add collision** from lesson 9 also appears when you mark an asset |
@@ -828,7 +828,7 @@ More answers are in [Troubleshooting](12_Troubleshooting.md).
 
 ### Too little graphics memory
 
-New projects of Unreal Engine 5.8 use an expensive kind of lighting. You can switch it off without opening the editor:
+New projects of Unreal Engine 5.7 and 5.8 use an expensive kind of lighting. You can switch it off without opening the editor:
 
 1. Open the folder of your project and in it the folder `Config`.
 2. Open the file `DefaultEngine.ini` with a text editor, for example Notepad.

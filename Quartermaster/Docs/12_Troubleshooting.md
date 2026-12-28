@@ -63,7 +63,7 @@ All items that are marked in your project are packaged automatically. The sample
 
 ## A level is missing in the packaged game
 
-Unreal only includes levels that it knows about. Add yours to **List of maps to include in a packaged build** in *Project Settings > Packaging*. In Unreal Engine 5.8, a new project packages only its default level until you do that.
+Unreal only includes levels that it knows about. Add yours to **List of maps to include in a packaged build** in *Project Settings > Packaging*. In Unreal Engine 5.7 and 5.8, a new project packages only its default level until you do that.
 
 ## The packaged game contains samples that I do not use
 

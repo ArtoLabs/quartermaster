@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+Works with Unreal Engine 5.7 as well as 5.3 and 5.8, from the same folder.
+
 ## 1.1.0
 
 Works with Unreal Engine 5.8 as well as 5.3, from the same folder.

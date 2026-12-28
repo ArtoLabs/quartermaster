@@ -1,7 +1,7 @@
 {
 	"FileVersion": 3,
-	"Version": 2,
-	"VersionName": "1.1.0",
+	"Version": 3,
+	"VersionName": "1.2.0",
 	"FriendlyName": "Quartermaster",
 	"Description": "A complete, server-authoritative inventory framework. Drop one component on any actor to give it storage, mark any asset as an item with one click, and get stacking, sorting, grids, equipment, nested bags, trading, vendors, crafting, loot, world pickups, saving and a finished UI.",
 	"Category": "Gameplay",
